@@ -6,6 +6,7 @@ const VIDEO_MAP: Record<string, string> = {
   '/':        '/bg-video.mp4',
   '/past':    '', // past page renders its own background
   '/art':     '', // art page renders its own background
+  '/contact': '', // contact page renders its own 3D voxel world / live wallpaper
 };
 
 export default function VideoBackground() {

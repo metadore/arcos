@@ -2,8 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 
 export default function CustomCursor() {
+  const pathname = usePathname();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
@@ -46,6 +48,8 @@ export default function CustomCursor() {
       window.removeEventListener('mouseup', handleMouseUp);
     };
   }, [lastY]);
+
+  if (pathname === '/contact' || pathname === '/art') return null;
 
   return (
     <motion.div

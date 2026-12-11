@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAppStore } from './store/useAppStore';
 import GadgetGrid from './components/ui/GadgetGrid';
+import AnywhereRocket from './components/ui/AnywhereRocket';
 import { motion } from 'framer-motion';
 
 export default function Home() {
@@ -83,6 +84,9 @@ export default function Home() {
             <span>🛸</span>
             <span>The Hub</span>
           </Link>
+
+          {/* Anywhere Rocket */}
+          <AnywhereRocket />
         </motion.div>
       </motion.div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from 'next/navigation';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Float } from '@react-three/drei';
 import { useAppStore } from '@/store/useAppStore';
@@ -17,7 +18,11 @@ function PastRetroLab() {
 }
 
 export default function Scene() {
+  const pathname = usePathname();
   const timelineState = useAppStore(state => state.timelineState);
+
+  // Contact and Art pages run their own full-viewport Three.js engines
+  if (pathname === '/contact' || pathname === '/art') return null;
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">

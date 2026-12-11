@@ -1,0 +1,9 @@
+{
+  "_how_to_use": "Drop any new .png / .jpg / .webp art photo into public/images/art/ and it automatically appears in the 3D magazine! Optionally add custom title/story entries below keyed by filename.",
+  "example_new_drawing.png": {
+    "title": "Optional Custom Title",
+    "subtitle": "Sketchbook Note",
+    "story": "Optional story shown on the magazine page and lightbox.",
+    "medium": "Ink & Digital"
+  }
+}

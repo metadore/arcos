@@ -11,7 +11,12 @@ export default function ChronoTerminal() {
   const router = useRouter();
   const pathname = usePathname();
   const { timelineState, setTimelineState } = useAppStore();
-  const [logs, setLogs] = useState<string[]>(['[SYSTEM]: Initializing Chrono-Terminal...']);
+  const [logs, setLogs] = useState<string[]>([
+    '[SYSTEM]: Initializing Chrono-Terminal...',
+    "[TIP]: Type 'help' for secret commands.",
+  ]);
+  const [command, setCommand] = useState('');
+  const [matrixMode, setMatrixMode] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   // Keep store in sync with current URL
@@ -42,6 +47,36 @@ export default function ChronoTerminal() {
       if (pathname !== '/') router.push('/');
       setTimelineState(tab);
     }
+  };
+
+  const handleCommandSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const raw = command.trim();
+    if (!raw) return;
+    const cmd = raw.toLowerCase();
+    setCommand('');
+
+    if (cmd === 'clear') {
+      setLogs(['[SYSTEM]: Console cleared.']);
+      return;
+    }
+
+    const reply: string[] = [`> ${raw}`];
+    if (cmd === 'help') {
+      reply.push('[HELP]: Commands -> dorayaki | 2112 | matrix | clear');
+    } else if (cmd === 'dorayaki') {
+      window.dispatchEvent(new CustomEvent('arcos-dorayaki-fed'));
+      reply.push('[4D-POCKET]: Summoned a fresh Dorayaki! 🥞');
+    } else if (cmd === '2112' || cmd === 'future') {
+      reply.push('[MATSUSHIBA-2112]: Serial #MS-903. Manufactured 2112-09-03. Status: Ready!');
+    } else if (cmd === 'matrix') {
+      setMatrixMode((prev) => !prev);
+      reply.push(`[SYSTEM]: Phosphor Matrix mode ${!matrixMode ? 'ENABLED' : 'DISABLED'}.`);
+    } else {
+      reply.push(`[ERROR]: Unknown command '${raw}'. Try 'help'.`);
+    }
+
+    setLogs((prev) => [...prev, ...reply]);
   };
 
   return (
@@ -102,7 +137,11 @@ export default function ChronoTerminal() {
       </div>
 
       {/* Console Log */}
-      <div className="h-32 p-3 overflow-y-auto font-mono text-[10px] text-[var(--color-primary-blue)] bg-black/60 shadow-inner">
+      <div
+        className={`h-32 p-3 overflow-y-auto font-mono text-[10px] bg-black/60 shadow-inner ${
+          matrixMode ? 'text-emerald-400' : 'text-[var(--color-primary-blue)]'
+        }`}
+      >
         <AnimatePresence>
           {logs.map((log, i) => (
             <motion.div
@@ -117,6 +156,18 @@ export default function ChronoTerminal() {
           <div ref={bottomRef} />
         </AnimatePresence>
       </div>
+
+      {/* Command Input */}
+      <form onSubmit={handleCommandSubmit} className="flex items-center gap-1.5 px-3 py-1.5 bg-black/80 border-t border-white/10">
+        <span className={`font-mono text-[11px] ${matrixMode ? 'text-emerald-400' : 'text-amber-300'}`}>{'>'}</span>
+        <input
+          type="text"
+          value={command}
+          onChange={(e) => setCommand(e.target.value)}
+          placeholder="type 'help'..."
+          className="w-full bg-transparent text-[11px] font-mono text-gray-200 placeholder:text-gray-500 focus:outline-none"
+        />
+      </form>
     </div>
   );
 }

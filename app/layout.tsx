@@ -7,6 +7,7 @@ import IdleEasterEgg from "./components/ui/IdleEasterEgg";
 import VideoBackground from "./components/ui/VideoBackground";
 import TransitionOverlay from "./components/ui/TransitionOverlay";
 import PocketGadgets from "./components/ui/PocketGadgets";
+import CornerCompanion from "./components/ui/CornerCompanion";
 import { Noto_Sans_JP, Dela_Gothic_One } from "next/font/google";
 
 const notoSansJP = Noto_Sans_JP({ subsets: ["latin"], weight: ["300", "400", "500", "700"], variable: "--font-jp" });
@@ -33,6 +34,7 @@ export default function RootLayout({
         <AnywhereDoor />
         <Scene />
         <PocketGadgets />
+        <CornerCompanion />
         <IdleEasterEgg />
 
         <main className="relative z-10 w-full h-full">

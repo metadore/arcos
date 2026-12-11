@@ -2,8 +2,10 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 
 export default function IdleEasterEgg() {
+  const pathname = usePathname();
   const [isIdle, setIsIdle] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -34,6 +36,8 @@ export default function IdleEasterEgg() {
       window.removeEventListener('scroll', resetTimer);
     };
   }, []);
+
+  if (pathname === '/contact') return null;
 
   return (
     <AnimatePresence>

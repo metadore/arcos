@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 
 type MilestoneToast = {
   id: number;
@@ -66,6 +67,7 @@ function playChime(type: 'bell' | 'dorayaki' | 'gadget' | 'copter') {
 }
 
 export default function PocketGadgets() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [dorayakiCount, setDorayakiCount] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -159,6 +161,7 @@ export default function PocketGadgets() {
       // Ignore storage errors
     }
     if (soundEnabled) playChime('dorayaki');
+    window.dispatchEvent(new CustomEvent('arcos-dorayaki-fed'));
     showToast(MILESTONES[next] ?? `Yum! Dorayaki #${next} fed to Doraemon`);
   };
 
@@ -175,6 +178,8 @@ export default function PocketGadgets() {
     if (next) playChime('bell');
     showToast(next ? 'Bell SFX On' : 'Bell SFX Muted');
   };
+
+  if (pathname === '/contact') return null;
 
   return (
     <>
