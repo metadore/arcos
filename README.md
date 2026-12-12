@@ -564,7 +564,7 @@ I build things somewhere between:
 
 <br><br>
 
-<a href="https://metadore.vercel.app"><img src="https://img.shields.io/badge/🌐_PORTFOLIO-38BDF8?style=for-the-badge&labelColor=0284C7" /></a>
+<a href="https://metadore-tau.vercel.app/"><img src="https://img.shields.io/badge/🌐_PORTFOLIO-38BDF8?style=for-the-badge&labelColor=0284C7" /></a>
 <a href="https://github.com/metadore"><img src="https://img.shields.io/badge/⌘_GITHUB-7DD3FC?style=for-the-badge&labelColor=0284C7" /></a>
 <a href="https://youtube.com/@arcoistry"><img src="https://img.shields.io/badge/▶_YOUTUBE-F87171?style=for-the-badge&labelColor=0284C7" /></a>
 
