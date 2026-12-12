@@ -25,6 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" href="/videos/transitions/art_transition.mp4" as="video" type="video/mp4" />
+      </head>
       <body className={`${notoSansJP.variable} ${delaGothic.variable} font-jp antialiased relative min-h-screen text-white overflow-x-hidden`}>
         {/* Route-aware video background (client component) */}
         <VideoBackground />

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -222,13 +221,13 @@ export default function ArtMagazineClient({
       {/* ── Top Vintage Editorial Header ── */}
       <header className="fixed top-4 left-4 right-4 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
         <div className="flex items-center gap-2 pointer-events-auto">
-          <Link
+          <a
             href="/"
             className="group flex items-center gap-2 px-4 py-2 bg-[#f6ecd7] hover:bg-white text-[#18202c] border-2 border-[#18202c] shadow-[3px_3px_0px_#18202c] text-xs font-black tracking-wider uppercase transition-transform active:translate-y-0.5"
           >
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
             <span>The Lab</span>
-          </Link>
+          </a>
 
           <div className="hidden md:flex items-center gap-2.5 px-3.5 py-2 bg-[#18202c] text-[#f6ecd7] border-2 border-[#eab654] shadow-[3px_3px_0px_#000]">
             <span className="text-xs font-serif italic font-black tracking-wide text-[#3b9c89]">
@@ -604,12 +603,12 @@ export default function ArtMagazineClient({
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                 <span>Click pages to flip · Drag to orbit 3D binding</span>
-                <Link
+                <a
                   href="/contact"
                   className="px-3 py-1.5 bg-[#3b9c89] text-[#f6ecd7] border-2 border-[#18202c] font-black hover:bg-[#d94832] transition-colors"
                 >
                   VISIT VOXEL CONTACT HUB →
-                </Link>
+                </a>
               </div>
             </motion.div>
           </motion.div>

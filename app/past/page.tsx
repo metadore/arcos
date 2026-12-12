@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Link from 'next/link';
 import { Project } from '@/data/projects';
 import GadgetManual from '@/components/ui/GadgetManual';
 import { useAppStore } from '@/store/useAppStore';
@@ -292,7 +291,7 @@ export default function PastPage() {
 
       {/* Back to Home */}
       <div className="fixed top-6 left-6 z-50">
-        <Link
+        <a
           href="/"
           className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono font-semibold
                      border border-white/20 bg-white/[0.015] backdrop-blur-md text-purple-100
@@ -300,7 +299,7 @@ export default function PastPage() {
                      hover:bg-white/[0.06] hover:border-white/35 transition-all"
         >
           ← Back
-        </Link>
+        </a>
       </div>
 
       {/* Compact Magical Header */}

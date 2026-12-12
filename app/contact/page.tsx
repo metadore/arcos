@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -353,13 +352,13 @@ export default function ContactPage() {
       <header className="fixed top-3 left-3 right-3 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
         {/* Left: Exit Portal + Player Identity Crest */}
         <div className="flex flex-wrap items-center gap-2 pointer-events-auto">
-          <Link
+          <a
             href="/"
             className="flex items-center gap-2 px-3 py-2 bg-[#1e1e24]/90 hover:bg-[#2c2c36] border-2 border-[#555566] shadow-[3px_3px_0px_#000] text-xs font-bold text-cyan-300 transition-transform active:translate-y-0.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>EXIT WORLD</span>
-          </Link>
+          </a>
 
           <div className="hidden md:flex items-center gap-3 px-3.5 py-1.5 bg-[#1a1c26]/90 border-2 border-[#4b5563] shadow-[3px_3px_0px_#000]">
             <div className="flex flex-col">

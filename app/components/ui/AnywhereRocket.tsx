@@ -1,12 +1,10 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/store/useAppStore';
 
 export default function AnywhereRocket() {
-  const router = useRouter();
   const [launching, setLaunching] = useState(false);
 
   const handleWarp = () => {
@@ -22,7 +20,7 @@ export default function AnywhereRocket() {
         const pick = pool[Math.floor(Math.random() * pool.length)];
         setActiveGadgetId(pick.id);
       } else {
-        router.push('/art');
+        window.location.assign('/art');
       }
       setLaunching(false);
     }, 450);

@@ -20,6 +20,8 @@ export default function TransitionOverlay() {
             autoPlay
             muted
             playsInline
+            preload="auto"
+            poster="/videos/transitions/art_transition-poster.jpg"
             className="w-full h-full object-cover"
           >
             <source src="/videos/transitions/art_transition.mp4" type="video/mp4" />

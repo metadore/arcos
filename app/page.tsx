@@ -1,15 +1,12 @@
 "use client";
 
 import React from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useAppStore } from './store/useAppStore';
 import GadgetGrid from './components/ui/GadgetGrid';
 import AnywhereRocket from './components/ui/AnywhereRocket';
 import { motion } from 'framer-motion';
 
 export default function Home() {
-  const router = useRouter();
   return (
     <div className="min-h-screen pt-24 pb-32 flex flex-col items-center">
 
@@ -40,7 +37,7 @@ export default function Home() {
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           {/* Past */}
-          <Link
+          <a
             href="/past"
             className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold text-sm
                        bg-white/5 border border-amber-400/30 text-amber-300
@@ -50,17 +47,18 @@ export default function Home() {
           >
             <span>🕰️</span>
             <span>The Archive</span>
-          </Link>
+          </a>
 
           {/* Art */}
-          <button
-            onClick={() => {
+          <a
+            href="/art"
+            onClick={(event) => {
+              event.preventDefault();
               const { setTransitioning } = useAppStore.getState();
               setTransitioning(true);
               setTimeout(() => {
-                router.push('/art');
-                setTimeout(() => setTransitioning(false), 1000);
-              }, 4500);
+                window.location.assign('/art');
+              }, 2200);
             }}
             className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold text-sm
                        bg-white/5 border border-rose-400/30 text-rose-300
@@ -70,10 +68,10 @@ export default function Home() {
           >
             <span>🎨</span>
             <span>The Gallery</span>
-          </button>
+          </a>
 
           {/* Contact */}
-          <Link
+          <a
             href="/contact"
             className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold text-sm
                        bg-white/5 border border-purple-400/30 text-purple-300
@@ -83,7 +81,7 @@ export default function Home() {
           >
             <span>🛸</span>
             <span>The Hub</span>
-          </Link>
+          </a>
 
           {/* Anywhere Rocket */}
           <AnywhereRocket />

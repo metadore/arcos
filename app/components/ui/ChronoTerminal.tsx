@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useAppStore, TimelineState } from '@/store/useAppStore';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const TABS: TimelineState[] = ['PAST', 'PRESENT'];
 
 export default function ChronoTerminal() {
-  const router = useRouter();
   const pathname = usePathname();
   const { timelineState, setTimelineState } = useAppStore();
   const [logs, setLogs] = useState<string[]>([
@@ -41,10 +40,10 @@ export default function ChronoTerminal() {
 
   const handleTabClick = (tab: TimelineState) => {
     if (tab === 'PAST') {
-      router.push('/past');
+      window.location.assign('/past');
     } else {
       // PRESENT lives on the home page
-      if (pathname !== '/') router.push('/');
+      if (pathname !== '/') window.location.assign('/');
       setTimelineState(tab);
     }
   };
